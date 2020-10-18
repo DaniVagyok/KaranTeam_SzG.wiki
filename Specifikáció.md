@@ -137,16 +137,17 @@ Első körben a rendszer struktúráját komponensdiagramon szemléltetjük a k�
 _**5. ábra.**_ A rendszer struktúrája
 
 A rendszer több balkomponensből épül fel és nyolc interfészt nyújt a felhasználók számára:
-**1. Felhasználói fiók létrehozása:** Ezen az interfészen keresztül tudják a felhasználók létrehozni a saját felhasználó fiókjukat.
-**2. Bejelentkezés:** Egy email cím, jelszó párossal ezen az interfészen keresztül tudnak bejelentkezni a felhasználók a rendszerbe.
-**3. Felhasználói adatok módosítása:** A felhasználók tudják módosítani a bejelentkezési adataikat és jelszavukat ezen az interfészen keresztül.
-**4. Felhasználói adatok lekérdezése:** Ennek az interfésznek a segítségével tudják lekérdezni a saját adataikat a felhasználók.
-**5. Fájl letöltése:** A fájlok megvásárlásához és letöltéséhez ez az interfész nyújt szolgáltatásokat a felhasználók számára.
-**6. Fájl feltöltése:** A különböző fájlok feltöltéséhez ezt az interfészt tudják használni a userek.
-**7. Fájl keresése:** A fájlok közötti kereséshez ez az interfész nyújt szolgáltatásokat.
-**8. Fájl módosítása:** Az admin jogosultságú felhasználóknak lehetősége van módosítani az egyes fájlokat.
-**9. Fájl törlése:** Az admin jogosultságú felhasználóknak lehetősége törölni az egyes fájlokat.
-**10. Megjegyzés hozzáadása:** A felhasználóknak lehetőségük van megjegyzéseket fűzni az egyes fájlokhoz. Ehhez ezt az interfészt tudják használni.
+
+1. **Felhasználói fiók létrehozása:** Ezen az interfészen keresztül tudják a felhasználók létrehozni a saját felhasználó fiókjukat.
+2. **Bejelentkezés:** Egy email cím, jelszó párossal ezen az interfészen keresztül tudnak bejelentkezni a felhasználók a rendszerbe.
+3. **Felhasználói adatok módosítása:** A felhasználók tudják módosítani a bejelentkezési adataikat és jelszavukat ezen az interfészen keresztül.
+4. **Felhasználói adatok lekérdezése:** Ennek az interfésznek a segítségével tudják lekérdezni a saját adataikat a felhasználók.
+5. **Fájl letöltése:** A fájlok megvásárlásához és letöltéséhez ez az interfész nyújt szolgáltatásokat a felhasználók számára.
+6. **Fájl feltöltése:** A különböző fájlok feltöltéséhez ezt az interfészt tudják használni a userek.
+7. **Fájl keresése:** A fájlok közötti kereséshez ez az interfész nyújt szolgáltatásokat.
+8. **Fájl módosítása:** Az admin jogosultságú felhasználóknak lehetősége van módosítani az egyes fájlokat.
+9. **Fájl törlése:** Az admin jogosultságú felhasználóknak lehetősége törölni az egyes fájlokat.
+10. **Megjegyzés hozzáadása:** A felhasználóknak lehetőségük van megjegyzéseket fűzni az egyes fájlokhoz. Ehhez ezt az interfészt tudják használni.
 
 
 A személyes adatokat a felhasználói adatbázisban fogjuk tárolni, amiknek a lekéréséhez egy különálló, felhasználói adatkezelő komponenst használunk. A különböző fájlok tárolása hasonló módon egy fájl adatbázisban történik majd, amiknek a kezeléséért egy fájlkezelő komponens lesz a felelős. 
