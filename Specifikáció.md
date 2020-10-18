@@ -12,7 +12,7 @@ valamint az ahhoz tartozó webes vagy mobil klienst.
 * A felhasználóknak kell tudni CAFF fájlhoz megjegyzést hozzáfűzni
 * Az adminisztrátornak kell tudni CAFF fájlt módosítani vagy törölni
 
-![Legfontosabb felhasználási scenáriók](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/specification/res/use_case.png)
+![Legfontosabb felhasználási scenáriók](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/use_case.png)
 
 _**1. ábra**_ A rendszer felhasználási scenáriói
 
@@ -65,7 +65,7 @@ A kategóriákhoz a következő követelményeket fogalmazhatjuk meg:
 > * A felhasználók tevékenységét naplózni kell.
 > * A fájlkezelő műveleteket naplózni kell.
  
-![A webshop rendszer és környezete](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/specification/res/environment.png)
+![A webshop rendszer és környezete](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/environment.png)
 
 _**2. ábra**_ A webshop rendszer és környezete
 
@@ -80,7 +80,7 @@ A Threat, Risk, Vulnerability Analysis során három különböző típusú asse
 * emberi assetek
 * logikai assetek
  
-![Felhasználókhoz köthető use casek](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/specification/res/user_use_case.png)
+![Felhasználókhoz köthető use casek](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/user_use_case.png)
 
 _**3. ábra**_ Felhasználókhoz köthető use casek
 
@@ -96,7 +96,7 @@ valamint a felhasználókat össze kell kötnünk a feltöltött fájljaikkal.
 Az összekötést egy külön logikai komponens fogja elvégezni. 
 Az asseteket összefoglaló adatfolyam diagramot a 4. ábra mutatja
 
-![A rendszer adatfolyam ábrája a felhasználói interakciók elemzése után](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/specification/res/interactions.png)
+![A rendszer adatfolyam ábrája a felhasználói interakciók elemzése után](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/interactions.png)
 
 _**4. ábra.**_ A rendszer adatfolyam ábrája a felhasználói interakciók elemzése után
 
@@ -132,7 +132,7 @@ A felhasználók személyes adatait és az autentikációhoz szükséges jelszó
 A követelmények ismeretében két oldalról közelítjük meg az architektúrális tervezést. 
 Első körben a rendszer struktúráját komponensdiagramon szemléltetjük a különböző biztonsági követelményekkel együttvéve UMLsec segítségével. Ezt követően a rendszer működését szekvencia diagramokon keresztül mutatjuk be a különböző szerepkörök szemszögéből. 
 
-![A rendszer struktúrája](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/specification/res/structure.png)
+![A rendszer struktúrája](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/structure.png)
 
 _**5. ábra.**_ A rendszer struktúrája
 
@@ -160,7 +160,7 @@ Mind a felhasználói, mind a fájlkezelő komponens biztonsági okokból napló
 
 A 6. ábrán láthatóak a biztonsági követelmények, amit UMLsec segítségével ábrázoltunk. A rendszer szempontjából biztonságkritikus komponenseknél látható a <<critical>> sztereotípia.
 
-![A rendszer struktúrája UMSsec-el kiegészítve](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/specification/res/structure_sec.png) 
+![A rendszer struktúrája UMSsec-el kiegészítve](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/structure_sec.png) 
 
 _**6. ábra.**_. A rendszer struktúrája UMSsec-el kiegészítve
 
@@ -171,19 +171,19 @@ A rendszer viselkedését az alábbi szekvencia diagramok mutatják be, melyek e
 
 ### Regisztráció és bejelentkezés
 
-![Regisztráció és bejelentkezés](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/specification/res/seq_authentication.png) 
+![Regisztráció és bejelentkezés](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/seq_authentication.png) 
 
 ### Fájl feltöltés és megjegyzés hozzáfűzése
   
-![Fájl feltöltés és megjegyzés hozzáfűzése](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/specification/res/seq_upload_comment.png) 
+![Fájl feltöltés és megjegyzés hozzáfűzése](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/seq_upload_comment.png) 
 
 ### Fájl letöltés és keresés
  
-![Fájl letöltés és keresés](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/specification/res/seq_download_search.png) 
+![Fájl letöltés és keresés](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/seq_download_search.png) 
 
 ### Admin módosítás és törlés
 
-![Admin módosítás és törlés](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/specification/res/sec_edit_delete.png) 
+![Admin módosítás és törlés](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/sec_edit_delete.png) 
 
 ## Tesztelési tervek
 
