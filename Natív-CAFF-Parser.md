@@ -39,7 +39,7 @@ A generált állomány futtatása a következő paranccsal lehetséges:
   2. Telepítés
   3. A **C:\Program Files (x86)\GnuWin32\bin** mappából az összes fájl másolása a Makefile-t tartalmazó mappába
   4. Parancsablak nyitása a Makefile-t tartalmazó mappában, majd **make.exe** parancs kiadása
-  5. Futtatás  a következő módon: CiffCaffParser.exe {CAFF fájl path} {output file neve}; pl: CiffCaffParser.exe 1.caff output.bmp
+  5. Futtatás  a következő módon: `CiffCaffParser.exe {CAFF fájl path} {output file neve};` pl: `CiffCaffParser.exe 1.caff output`
 
 ## Kimenet
 
