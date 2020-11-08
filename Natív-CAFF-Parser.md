@@ -1,4 +1,4 @@
-Az alkalmazásban a CAFF fájlokhoz egy natív c++ nyelven implementált parser.
+Az alkalmazásban a CAFF fájlokhoz egy natív c++ nyelven implementált parser készült.
 
 ## Fordítás
 A fordítás egy makefile segítségével történik:
