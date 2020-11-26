@@ -1,5 +1,11 @@
 # Komponens
 
-## AFL Fuzzying
+## AFL Fuzzing
 
-## Valgrind
+## Memory leakek keresése
+
+Valgrind
+
+## Reverse engineering
+
+Ghidra
