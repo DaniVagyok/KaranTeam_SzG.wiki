@@ -14,7 +14,7 @@ Miután lefuttatjuk az analizálást a korábban importált CiffCaffParserhez, l
 
 ![Ghidra analizálás](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/parser-fuzz/res/documentation/ghidra_analyze.png)
 
-### Control-Flow Graf
+### Control-Flow Gráf
 A fenti menüsorban lévő Display Function Graph gombra kattintva megjelenik nekünk a visszafejtett kódból összerakott **Control Flow gráf**.
 Ennek a segítségével láthatjuk azt, hogy a binárisban milyen vezérlési szerkezetek találhatóak, melyik memóriacímről melyikre történik hívás.
 
