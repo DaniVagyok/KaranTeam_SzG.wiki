@@ -172,9 +172,10 @@ Alapos tesztelés céljából futni hagytuk a **10 óra 48 percig**. Az eredmén
 
 ![AFL futtatása](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/parser-fuzz/res/documentation/afl_run.png)
 
+### Eredmények
+
 Végeredményben kijött az, hogy az alkalmazásunk 98-szor crashelt el, amik 3 különböző bemenetre történt. Ezek a bemeneteket kigenerálta a `./findings/crashes` mappába.
 
-### Eredmények
 
 ## Memory leakek keresése
 
