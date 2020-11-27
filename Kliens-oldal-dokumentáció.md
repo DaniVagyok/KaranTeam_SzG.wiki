@@ -29,5 +29,9 @@ A félév során egy open source alkalmazást kellett elkészíteni. Egy olyan o
 ## :earth_americas: Megvalósítás :earth_americas:
 [Angular](https://angular.io/) keretrendszerben valósítottuk meg az elkészítendő projektet.
 
+Egy Angular projekt a következő elemekből épül fel:
 
+* Különböző `.json` fájlok felelnek a projekt felkonfigurálásáért
+* A `node_modules` mappában találhatók az npm-packagek
+* Az `src` mappában vannak a forrásfájlok
 
