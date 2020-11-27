@@ -124,7 +124,49 @@ Ennek a segítségével láthatjuk azt, hogy a binárisban milyen vezérlési sz
 ![Control Flow gráf](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/parser-fuzz/res/documentation/ghidra_control_flow.png)
 
 # Dinamikus tesztelés 🦾
+Két oldalról közelítettük meg a dinamikus tesztelést. Első körben fuzzoltuk a forráskódunkat, ami lényegében egy olyan automatizált tesztelési technika, ahol mindenféle random, nem várt, esetekben hibás bemenetekkel próbáljuk ki az alkalmazásunkat. Ennek végeredményeként kijön az, hogy milyen bemenetekre hasal ez a tesztelt szoftver és ezek alapján javítható a program működése és minősége.
+
 ## AFL Fuzzing
+A fuzzolást a Google eszközével: az [AFL fuzzerrel](https://github.com/google/AFL) végeztük.
+
+### Eszköz inicializálása
+
+Miután leszedtük az eszközt a hivatalos GitHub oldalról, ezután két dolgot kellett inicializálni:
+1. `config.h` fájl beállítása
+2. Script írása az egyszerűbb a futtatáshoz
+
+A config fájlban egy dologhoz kellett nyúlni: a `MAX_FILE` attríbútumot kellett átállítani úgy, hogy nagyobb fájlokat is képes legyen feldolgozni, mivel alapból ez az érték 1 MB-ra van beállítva. Mivel a példaként adott fájlok ~7-8 MB-ok, ezért ezt az értéket 10 MB-ra lőttük be.
+
+Ahhoz, hogy ne parancssorból kelljen fordítanunk a kódunkat afl-el és ezután fuzzolnunk, ezért készítetettünk egy egyszerűbb bash scriptet (`fuzz.sh`), ami egyszerre elvégzi nekünk ezt a feladatot:
+
+``` bash
+#!/bin/bash
+
+# AFL installation path, modify as required
+AFL=/Users/pribelszkilevente/Documents/Developer/Saját/KaranTeam_SzG/NativeComponent/CiffCaffParser-fuzz/AFL
+
+export CC=$AFL/afl-clang
+export CXX=$AFL/afl-clang++
+
+SL=/System/Library; PL=com.apple.ReportCrash
+launchctl unload -w ${SL}/LaunchAgents/${PL}.plist
+sudo launchctl unload -w ${SL}/LaunchDaemons/${PL}.Root.plist
+
+echo core | sudo tee -a /proc/sys/kernel/core_pattern
+
+mkdir -p aflbuild \
+&& cd aflbuild \
+&& cmake .. \
+&& make \
+&& $AFL/afl-fuzz -i ../testcases -o ../findings ./CiffCaffParser @@
+```
+
+Ennek a segítségével kiexportáljuk a szükséges fájlokat az afl-el való fordításhoz, kikapcsoljuk a rendszer szintű crashek reportolását (enélkül nem fut le a parancs), majd elvégezzük a fordítást és elindítjuk a fuzzolást.
+Fontos megemlíteni, hogy mivel a bemeneti paraméterünk egy fájl, ezért a futtatás végéhez hozzá kell fűznünk a **@@** részt.
+
+### Futtatás
+
+### Eredmények
 
 ## Memory leakek keresése
 
