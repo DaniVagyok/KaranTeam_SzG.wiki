@@ -239,6 +239,8 @@ Az eszköz alapvetően két hibát tárt fel nekünk:
 2. Inicializálatlan értéket akarunk használni (_Conditional jump or move depends on uninitialised value(s)_)
 
 Az első hiba az `fopen` használata miatt van. Ez a metódus a modern IDE-kben már **deprecated**, pont a kockázatos működése miatt.
-Megoldás lehet a biztonságos fopen_s metódus használata a fájl beolvasásához.
+Megoldás lehet a biztonságos `fopen_s` metódus használata a fájl beolvasásához.
 
 A második hibára megoldás lehet az, hogy a kérdéses értékeknek foglalunk helyet a memóriában.
+
+Ezeken kívül nincs memóriaszivárgás, amit az eszköz jelez is nekünk (_All heap blocks were freed -- no leaks are possible_).
