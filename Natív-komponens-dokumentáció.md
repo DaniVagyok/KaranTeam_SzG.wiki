@@ -183,6 +183,9 @@ Memóriaszivárgással kapcsolatos teszteléseket a széles körben elterjedt [V
 
 ### Eszköz inicializálása
 
+Mivel a legújabb macOS Big Sur-el nem kompatibilis az eszköz, ezért egy **Linux Ubuntu virtuális gépen** tudtunk csak tesztelni.
+
+
 Első lépésként az eszköz használatához csak le kellett töltenünk a hivatalos oldalról a forrás file-t és ki kell csomagolnunk.
 A telepítéshez ki kellett adni a `./configure --prefix=/where/you/want/it/installed` parancsot utóbbit kicserélve a telepítési helyére.
 
