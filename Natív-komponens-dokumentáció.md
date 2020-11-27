@@ -1,4 +1,107 @@
-# Statikus tesztelés
+# Natív komponens leírása 🔨
+A féléves feladat megoldásához készült egy natív, C++ nyelven íródott parser `.CAFF` fájlokhoz. A parser feladata alapvetően az, hogy a paraméterként kapott `.CAFF` fájlban található képek alapján egy előnézetet generáljon.
+
+A döntés azért született C++ mellett, mert így sokkal nagyobb teret kaptunk a memóriaműveletek menedzseléséhez, mintha egy modernebb nyelvet, például Java-t vagy C#-ot használnánk.
+
+## Parser felépítése
+Alapvetően a parser egy darab `.cpp` fájlból, a `CiffCAffParser.cpp`-ből áll. 
+Ebben található meg a headerektől kezdve a képpé konvertálás kódkéig minden. A `.CIFF` és `.CAFF` leírások alapján a fájl elején felvettük a szükséges `struct`-okat, amik a fájlok egyes részét reprezentálják.
+
+``` c++
+...
+struct CiffHeader
+{
+    char magic[4];
+    uint64_t header_size;
+    uint64_t content_size;
+    uint64_t width;
+    uint64_t height;
+    string caption;
+    string tags;
+};
+
+struct CiffContent
+{
+    vector<unsigned int> pixels;
+};
+...
+```
+
+Ezek után található meg az a metódus, aminek a segítségével a kinyert RGB kódot tényleges képpé konvertáljuk. Ezt a megoldást az alábbi [StackOverFlows link](https://stackoverflow.com/a/30423762) alapján készítettük el.
+
+``` c++
+void generateBMP(vector<unsigned int> rgbVector, int width, int height, string outputFileName) {
+    BITMAPFILEHEADER bfh;
+    BITMAPINFOHEADER bih;
+
+    unsigned short bfType = 0x4d42;
+    bfh.bfReserved1 = 0;
+    bfh.bfReserved2 = 0;
+    bfh.bfOffBits = 0x36;
+
+    bih.biSize = sizeof(BITMAPINFOHEADER);
+    bih.biPlanes = 1;
+    bih.biBitCount = 24;
+    bih.biCompression = 0;
+    bih.biSizeImage = 0;
+    bih.biXPelsPerMeter = 5000;
+    bih.biYPelsPerMeter = 5000;
+    bih.biClrUsed = 0;
+    bih.biClrImportant = 0;
+
+
+    bfh.bfSize = 2 + sizeof(BITMAPFILEHEADER) + sizeof(BITMAPINFOHEADER) + width * height * 3;
+    bih.biWidth = width;
+    bih.biHeight = height;
+
+    FILE* file;
+    string fileName = outputFileName + ".bmp";
+
+    file = fopen(fileName.c_str(), "wb");
+    if (!file)
+    {
+        printf("Could not write file\n");
+        throw;
+    }
+    /*Write headers*/
+    fwrite(&bfType, 1, sizeof(bfType), file);
+    fwrite(&bfh, 1, sizeof(bfh), file);
+    fwrite(&bih, 1, sizeof(bih), file);
+    /*Write bitmap*/
+    for (int i = (height * width * 3) - 1; i >= 0; i = i - 3) {
+        unsigned int r = rgbVector[i];
+        unsigned int g = rgbVector[i - 1];
+        unsigned int b = rgbVector[i - 2];
+        fwrite(&r, 1, 1, file);
+        fwrite(&g, 1, 1, file);
+        fwrite(&b, 1, 1, file);
+    }
+    fclose(file);
+}
+```
+
+Ezután a `.CAFF` fájlok teljes feldolgozása a `main` függvényben található.
+Mivel ismerjük a fájlok felépítését, ezért a program egyszerűen sorban, byte-onként dolgozza fel az argumentumként kapott fájlt.
+
+``` c++
+...
+CaffBlock caffBlock;
+myfile.read((char*)&caffBlock.id, 1);
+myfile.read((char*)&caffBlock.length, 8);
+
+CaffHeader caffHeader;
+myfile.read((char*)&caffHeader.magic, 4);
+myfile.read((char*)&caffHeader.header_size, 8);
+myfile.read((char*)&caffHeader.num_anim, 8);
+...
+```
+
+Mivel a parser feladata alapvetően az, hogy egy darab előnézetet generáljon kép formájában, ezért az első ilyen talált kép után kigenerálja azt `.bmp` formában és leáll a program működése.
+
+A parser fordításához és futtatásához futtatásához tartozó leírás [ezen a wiki oldalon](https://github.com/DaniVagyok/KaranTeam_SzG/wiki/Nat%C3%ADv-CAFF-Parser) található.
+
+
+# Statikus tesztelés 🧪
 ## Reverse enginieerig - Bináris visszafejtése
 
 Fontos részét képezte a parser tesztelésének a bináris visszafejtése és az ebből adódó hibák keresése. 
@@ -20,7 +123,7 @@ Ennek a segítségével láthatjuk azt, hogy a binárisban milyen vezérlési sz
 
 ![Control Flow gráf](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/parser-fuzz/res/documentation/ghidra_control_flow.png)
 
-# Dinamikus tesztelés
+# Dinamikus tesztelés 🦾
 ## AFL Fuzzing
 
 ## Memory leakek keresése
