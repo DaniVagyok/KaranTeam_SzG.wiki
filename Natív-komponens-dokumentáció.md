@@ -126,12 +126,12 @@ Ennek a segítségével láthatjuk azt, hogy a binárisban milyen vezérlési sz
 # Dinamikus tesztelés 🦾
 Két oldalról közelítettük meg a dinamikus tesztelést. Első körben fuzzoltuk a forráskódunkat, ami lényegében egy olyan automatizált tesztelési technika, ahol mindenféle random, nem várt, esetekben hibás bemenetekkel próbáljuk ki az alkalmazásunkat. Ennek végeredményeként kijön az, hogy milyen bemenetekre hasal ez a tesztelt szoftver és ezek alapján javítható a program működése és minősége.
 
-## AFL Fuzzing
+## Fuzzing - AFL Fuzzer 
 A fuzzolást a Google eszközével: az [AFL fuzzerrel](https://github.com/google/AFL) végeztük.
 
 ### Eszköz inicializálása
 
-Miután leszedtük az eszközt a hivatalos GitHub oldalról, ezután két dolgot kellett inicializálni:
+Miután letöltöttük az eszközt a hivatalos GitHub oldalról, ezután két dolgot kellett inicializálni:
 1. `config.h` fájl beállítása
 2. Script írása az egyszerűbb a futtatáshoz
 
@@ -177,6 +177,14 @@ Alapos tesztelés céljából futni hagytuk a **10 óra 48 percig**. Az eredmén
 Végeredményben kijött az, hogy az alkalmazásunk 98-szor crashelt el, amik 3 különböző bemenetre történt. Ezek a bemeneteket kigenerálta a `./findings/crashes` mappába.
 
 
-## Memory leakek keresése
+## Memory leakek keresése - Valgrind
 
-Valgrind
+Memóriaszivárgással kapcsolatos teszteléseket a széles körben elterjedt [Vargrind](https://valgrind.org)-ot használtuk.
+
+### Eszköz inicializálása
+
+Első lépésként az eszköz használatához csak le kellett töltenünk a hivatalos oldalról a forrás file-t és ki kell csomagolnunk.
+A telepítéshez ki kellett adni a `./configure --prefix=/where/you/want/it/installed` parancsot utóbbit kicserélve a telepítési helyére.
+
+### Futtatás
+
