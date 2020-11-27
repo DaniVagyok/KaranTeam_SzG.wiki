@@ -143,7 +143,7 @@ Ahhoz, hogy ne parancssorból kelljen fordítanunk a kódunkat afl-el és ezutá
 #!/bin/bash
 
 # AFL installation path, modify as required
-AFL=/Users/pribelszkilevente/Documents/Developer/Saját/KaranTeam_SzG/NativeComponent/CiffCaffParser-fuzz/AFL
+AFL=~/NativeComponent/CiffCaffParser-fuzz/AFL
 
 export CC=$AFL/afl-clang
 export CXX=$AFL/afl-clang++
