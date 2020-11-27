@@ -166,6 +166,14 @@ Fontos megemlíteni, hogy mivel a bemeneti paraméterünk egy fájl, ezért a fu
 
 ### Futtatás
 
+A fenti scripttel futtatva elindul az afl.
+
+Alapos tesztelés céljából futni hagytuk a **10 óra 48 percig**. Az eredmény az alábbi ábrán látható:
+
+![AFL futtatása](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/parser-fuzz/res/documentation/afl_run.png)
+
+Végeredményben kijött az, hogy az alkalmazásunk 98-szor crashelt el, amik 3 különböző bemenetre történt. Ezek a bemeneteket kigenerálta a `./findings/crashes` mappába.
+
 ### Eredmények
 
 ## Memory leakek keresése
