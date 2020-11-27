@@ -102,7 +102,7 @@ A parser fordításához és futtatásához futtatásához tartozó leírás [ez
 
 
 # Statikus tesztelés 🧪
-## Reverse enginieerig - Bináris visszafejtése
+## Reverse engineering - Bináris visszafejtése
 
 Fontos részét képezte a parser tesztelésének a bináris visszafejtése és az ebből adódó hibák keresése. 
 Ehhez egy erre tervezett népszerű eszközt használtunk: a **Ghidra**-t.
