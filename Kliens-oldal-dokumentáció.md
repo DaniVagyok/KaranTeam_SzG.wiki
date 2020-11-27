@@ -16,3 +16,18 @@ A félév során egy open source alkalmazást kellett elkészíteni. Egy olyan o
 * a képhez tartozó metaadatokat tárolja
 
 
+
+### :pushpin: A kliens oldallal szemben elvárt követelmények :pushpin:
+* Funkcionalitás
+  * felhasználóknak kell tudni regisztrálni és belépni
+  * felhasználóknak kell tudni CAFF fájlt feltölteni, letölteni, keresni
+  * felhasználóknak kell tudni CAFF fájlhoz megjegyzést hozzáfűzni
+  * a rendszerben legyen adminisztrátor felhasználó, aki tud adatokat módosítani, törölni
+* a CAFF fájlból egy előnézet generálása a webshopban megjelenítéshez
+* vagy egy webes vagy iOS vagy Android implementáció
+
+## :earth_americas: Megvalósítás :earth_americas:
+[Angular](https://angular.io/) keretrendszerben valósítottuk meg az elkészítendő projektet.
+
+
+
