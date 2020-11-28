@@ -59,4 +59,9 @@ A belépett felhasználóknál pedig Kijelentkezés, Profil módosítása is meg
 
 ![Fóoldal](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/mainpage.PNG)
 
+Az Angular lehetővé teszi, hogy `<div>` tagen belül használjuk az `*ngFor` direktívát. Ennek segítségével egy listán végigiterálunk és ez pontosan annyiszor jeleníti meg az elemet, amennyi a lista hossza. Ehhez a következő kódot használva:
+
+` <karanteam-shop-item *ngFor="let item of searchedItems" [shopItem]="item" (click)="navigateToDetailsPage(item.id)">
+    </karanteam-shop-item>`
+
 
