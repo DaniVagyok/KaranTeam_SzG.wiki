@@ -64,4 +64,6 @@ Az Angular lehetővé teszi, hogy `<div>` tagen belül használjuk az `*ngFor` d
 ` <karanteam-shop-item *ngFor="let item of searchedItems" [shopItem]="item" (click)="navigateToDetailsPage(item.id)">
     </karanteam-shop-item>`
 
+A `searchedItems` tömb a HTML fájlhoz tartozó TypeScript fájlban van. Egy iteráció során az `item` bekerül a `<karanteam-shop-item>` látókörébe, így azt használni tudja a saját komponensében. A `(click)="navigateToDetailsPage(item.id)` felel azért, hogy a kártyán való kattintásra megnyíljon egy részletesebb ablak a feltöltött `CAFF`-ról.
+
 
