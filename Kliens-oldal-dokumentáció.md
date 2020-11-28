@@ -47,5 +47,11 @@ A belépett felhasználóknál pedig Kijelentkezés, Profil módosítása is meg
 
 ![Navbar bejelentkezve](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/navBarLogin.PNG)
 
+* `register-page`: A regisztrációt lehet ezen a felületen végrehajtani. Az összes szükséges adatot egy formon tudja kitölteni a felhasználó. Ezek az e-mail cím, a felhasználónév és a jelszó. A jelszó típusa `password`, így a kliens felé nem látszik a begépelt szöveg. Majd a formon levő gomb segítségével lehet regisztrálni az alkalmazásba. Ekkor az `auth-service` service `registerUser` függvénye hívódik, amely `POST` kéréssel továbbítja az adatokat a szervernek.
 
+![Regisztráció](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/register.PNG)
+
+* `login-page`: A bejelentkezésért felelős komponens. A felületen egy formon megadható az e-mail cím és a jelszó. A jelszó a kliens elől rejtve van. Ez a bemeneti típusának `password `értékre való átállításával érhető el. A formon található Bejelentkezés gomb megnyomásával elindíthatjuk a folyamatot. Ha a felhasználó létező felhasználónevet és az ahhoz tartozó jelszót írta be, akkor beléphet az oldalra. A folyamat a kliens oldalon úgy zajlik, hogy a gomb meghívja a `login()` függvényt, amely tovább hív az `auth-service` servicere, amely a szerver felé közvetíti a kérést. Ha sikeres a bejelentkezés, akkor a felhasználó egy tokent kap, amelyet a böngészőben tárolunk el. Ezt később azonosításra használjuk.
+
+![Bejelentkezés](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/login.PNG)
 
