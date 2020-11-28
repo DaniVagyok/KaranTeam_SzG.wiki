@@ -57,3 +57,6 @@ A belépett felhasználóknál pedig Kijelentkezés, Profil módosítása is meg
 
 * `main-page`: A bejelentkezés után a felhasználó erre az oldalra kerül. Itt láthatók a feltöltött `CAFF`-ok, illetve egy Feltöltés gomb is
 
+![Fóoldal](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/mainpage.PNG)
+
+
