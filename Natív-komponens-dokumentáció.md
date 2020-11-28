@@ -98,7 +98,7 @@ myfile.read((char*)&caffHeader.num_anim, 8);
 
 Mivel a parser feladata alapvetően az, hogy egy darab előnézetet generáljon kép formájában, ezért az első ilyen talált kép után kigenerálja azt `.bmp` formában és leáll a program működése.
 
-A parser fordításához és futtatásához futtatásához tartozó leírás [ezen a wiki oldalon](https://github.com/DaniVagyok/KaranTeam_SzG/wiki/Nat%C3%ADv-CAFF-Parser) található.
+A parser fordításához és futtatásához futtatásához tartozó leírás [ezen a wiki oldalon](https://github.com/DaniVagyok/KaranTeam_SzG/wiki/Nat%C3%ADv-CAFF-Parser-ford%C3%ADtása-és-futtatása) található.
 
 
 # Statikus tesztelés 🧪
@@ -115,13 +115,13 @@ Ezután szükséges importálni a korábban elkészített CiffCaffParser binári
 ### Futtatás
 Miután lefuttatjuk az analizálást a korábban importált CiffCaffParserhez, látható, hogy a Ghidra megjeleníti azt, hogy melyik memóriacímen történt valamilyen művelet, és ehhez milyen assembly művelet tartozik.
 
-![Ghidra analizálás](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/parser-fuzz/res/documentation/ghidra_analyze.png)
+![Ghidra analizálás](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/ghidra_analyze.png)
 
 ### Control-Flow Gráf
 A fenti menüsorban lévő Display Function Graph gombra kattintva megjelenik nekünk a visszafejtett kódból összerakott **Control Flow gráf**.
 Ennek a segítségével láthatjuk azt, hogy a binárisban milyen vezérlési szerkezetek találhatóak, melyik memóriacímről melyikre történik hívás.
 
-![Control Flow gráf](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/parser-fuzz/res/documentation/ghidra_control_flow.png)
+![Control Flow gráf](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/ghidra_control_flow.png)
 
 # Dinamikus tesztelés 🦾
 Két oldalról közelítettük meg a dinamikus tesztelést. Első körben fuzzoltuk a forráskódunkat, ami lényegében egy olyan automatizált tesztelési technika, ahol mindenféle random, nem várt, esetekben hibás bemenetekkel próbáljuk ki az alkalmazásunkat. Ennek végeredményeként kijön az, hogy milyen bemenetekre hasal ez a tesztelt szoftver és ezek alapján javítható a program működése és minősége.
@@ -170,16 +170,18 @@ A fenti scripttel futtatva elindul az afl.
 
 Alapos tesztelés céljából futni hagytuk a **10 óra 48 percig**. Az eredmény az alábbi ábrán látható:
 
-![AFL futtatása](https://github.com/DaniVagyok/KaranTeam_SzG/blob/feature/parser-fuzz/res/documentation/afl_run.png)
+![AFL futtatása](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/afl_run.png)
 
 ### Eredmények
 
 Végeredményben kijött az, hogy az alkalmazásunk 98-szor crashelt el, amik 3 különböző bemenetre történt. Ezek a bemeneteket kigenerálta a `./findings/crashes` mappába.
 
 
+
+
 ## Memory leakek keresése - Valgrind
 
-Memóriaszivárgással kapcsolatos teszteléseket a széles körben elterjedt [Vargrind](https://valgrind.org)-ot használtuk.
+Memóriaszivárgással kapcsolatos teszteléseket a széles körben elterjedt [Valgrind](https://valgrind.org)-ot használtuk.
 
 ### Eszköz inicializálása
 
