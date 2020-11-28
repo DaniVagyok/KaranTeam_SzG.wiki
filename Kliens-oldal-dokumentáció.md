@@ -39,7 +39,7 @@ Az Angularban jól ekülöníthetők egymástól a komponensek, a servicek és a
 
 ### Komponensek
 
-* `app.component`: Ez az alap komponens, amely egy projekt létrehozásakor automatikusan létrejön. Ez tartalmazza az ún. `routing-outlet`-et, amely a routingért felelős az alkalmazásban. Tartalmazza továbbá a navigációs sávot, amelyen a még nem belépett felhasználóknál szerepel a Bejelentkezés és Regisztráció gomb. 
+* `app`: Ez az alap komponens, amely egy projekt létrehozásakor automatikusan létrejön. Ez tartalmazza az ún. `routing-outlet`-et, amely a routingért felelős az alkalmazásban. Tartalmazza továbbá a navigációs sávot, amelyen a még nem belépett felhasználóknál szerepel a Bejelentkezés és Regisztráció gomb. 
 
 ![Navbar kijelentkezve](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/navBarLogout.PNG)
 
