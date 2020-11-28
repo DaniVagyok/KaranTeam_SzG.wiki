@@ -1,5 +1,9 @@
 # Szerver ismertetése 🖥
-// TODO
+
+- A szerver .Net Core 3.1 keretrendszeren alapszik, ezen belül egy ASP.NET Core alapú REST API-t valósít meg,
+melynek elérhető végpontjaira később a dokumentum részletesebben kitér.
+- Az adatok tárolására az alkalmazás egy MS SQL adatbázishoz csatlakozik. Köztes absztrakciós rétegként működik az üzleti logika és az adatbázis között az Entity Framework Core, ami kizárja az SQL injection lehetőségét.
+
 # Végpontok 🧭
 
 A különböző kérések a következő végpontokon történnek.
@@ -45,3 +49,6 @@ Klasszikus értelemben vett linkeket a frontenden generálunk a képeknek, amely
 A C++ nyelven implementált előnézet generátort, felügyelt környezetből hívjuk meg és mivel nem tér vissza semmivel,
 csak a generálás eredményét eltárolja a diszken ezért nem képez támadási felületet a szerverre.
 
+### Környezeti változók
+Az alkalmazás éles környezetben számos lehetőséget biztosít az érzékeny adatok, mint például adatbázis jelszó,
+titkosítási kulcsok külső változóból való betáplálására.
