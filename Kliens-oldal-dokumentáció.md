@@ -35,3 +35,17 @@ Egy Angular projekt a következő elemekből épül fel:
 * A `node_modules` mappában találhatók az npm-packagek
 * Az `src` mappában vannak a forrásfájlok
 
+Az Angularban jól ekülöníthetők egymástól a komponensek, a servicek és a modellek. A komponensek felelnek az oldal megjelenítéséért és a felhasználóval való interakció kezeléséért. A serviceket a kliens oldalt és a szerver oldalt összekötő rétegként képzelhetjük el. A modellek közé tartoznak a szoftver által használt elemek felépítése (pl. a felhasználó modell áll e-mail címből, felhasználónévből és jelszóból).
+
+### Komponensek
+
+* `app.component`: Ez az alap komponens, amely egy projekt létrehozásakor automatikusan létrejön. Ez tartalmazza az ún. `routing-outlet`-et, amely a routingért felelős az alkalmazásban. Tartalmazza továbbá a navigációs sávot, amelyen a még nem belépett felhasználóknál szerepel a Bejelentkezés és Regisztráció gomb. 
+
+![Navbar kijelentkezve](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/navBarLogout.PNG)
+
+A belépett felhasználóknál pedig Kijelentkezés, Profil módosítása is megjelenik.
+
+![Navbar bejelentkezve](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/navBarLogin.PNG)
+
+
+
