@@ -23,4 +23,25 @@ A különböző kérések a következő végpontokon történnek.
 - `PUT api/user/{id}`: Egy adott azonosítójú felhasználó módosítása.
 
 # Biztonsági követelmények és megvalósítások 🔒
-// TODO
+
+### Felhasználók azonosítása
+A felhasználók azonosítására szabványos [JSON Web Token](https://jwt.io/) -eket használ az alkalmazás
+Ezket a tokeneket HmacSha256 szimmetrikus kódolással titkosítjuk.
+A bejelentkezett felhasználónak valid tokennel kell rendelkeznie az alkalmazás használatához.
+A token ezen felül azonosítani is tudja a felhasználót aki kérést intéz a backendhez.
+
+### Felhasználói adatok tárolása
+A felhasználói adatok tárolására [IdentityServer4](https://identityserver4.readthedocs.io/en/latest/) -et használ az alkalmazás
+Ez beépítetten támogatja a szenzitív felhasználói adatok biztonságos titkosítását,
+így nincs szükség saját rejtjelező algoritmusok vagy egyéb külső könyvtárak használatára.
+A jelszavak hash-elésére PBKDF2 algoritmust használ.
+
+### A szerveren tárolt fájlok védelme
+A szerveren tárolt fájlokat, csak az arra jogosult felhasználók érhetik el.
+Nem tartozik content delivery network a fájlokhoz, minden fájlt a biztonságos API-n keresztül lehet csak elérni.
+Klasszikus értelemben vett linkeket a frontenden generálunk a képeknek, amelyek az adott session-ön kívül nem hasznáhatóak.
+
+### A natív parser használta
+A C++ nyelven implementált előnézet generátort, felügyelt környezetből hívjuk meg és mivel nem tér vissza semmivel,
+csak a generálás eredményét eltárolja a diszken ezért nem képez támadási felületet a szerverre.
+
