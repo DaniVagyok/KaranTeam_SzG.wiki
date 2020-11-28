@@ -43,7 +43,7 @@ Az Angularban jól ekülöníthetők egymástól a komponensek, a servicek és a
 
 ![Navbar kijelentkezve](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/navBarLogout.PNG)
 
-A belépett felhasználóknál pedig Kijelentkezés, Profil módosítása is megjelenik.
+A belépett felhasználóknál pedig Kijelentkezés, Profil módosítása is megjelenik. A Kijelentkezés gomb megnyomására a felhasználó a bejelentkező oldalra navigálódik és a tokenje (ld: Bejelentkezés komponens) eltávolításra kerül a böngészőből.
 
 ![Navbar bejelentkezve](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/navBarLogin.PNG)
 
