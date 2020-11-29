@@ -55,16 +55,14 @@ A belépett felhasználóknál pedig Kijelentkezés, Profil módosítása is meg
 
 ![Bejelentkezés](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/login.PNG)
 
-* `main-page`: A bejelentkezés után a felhasználó erre az oldalra kerül. Itt láthatók a feltöltött `CAFF`-ok, illetve egy Feltöltés gomb is
-
-![Fóoldal](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/mainpage.PNG)
-
-Az Angular lehetővé teszi, hogy `<div>` tagen belül használjuk az `*ngFor` direktívát. Ennek segítségével egy listán végigiterálunk és ez pontosan annyiszor jeleníti meg az elemet, amennyi a lista hossza. Ehhez a következő kódot használva:
+* `main-page`: A bejelentkezés után a felhasználó erre az oldalra kerül. Itt láthatók a feltöltött `CAFF`-ok, illetve egy Feltöltés gomb is. Az Angular lehetővé teszi, hogy `<div>` tagen belül használjuk az `*ngFor` direktívát. Ennek segítségével egy listán végigiterálunk és ez pontosan annyiszor jeleníti meg az elemet, amennyi a lista hossza. Ehhez a következő kódot használva:
 
 ` <karanteam-shop-item *ngFor="let item of searchedItems" [shopItem]="item" (click)="navigateToDetailsPage(item.id)">
     </karanteam-shop-item>`
 
 A `searchedItems` tömb a HTML fájlhoz tartozó TypeScript fájlban van. Egy iteráció során az `item` bekerül a `<karanteam-shop-item>` látókörébe, így azt használni tudja a saját komponensében. A `(click)="navigateToDetailsPage(item.id)` felel azért, hogy a kártyán való kattintásra megnyíljon egy részletesebb ablak a feltöltött `CAFF`-ról.
+
+![Fóoldal](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/mainpage.PNG)
 
 * `details-page`: A thumbnail-re való kattintás után jelenik meg egy részletesebb ismertető a fájlról, illetve a kommentek is megtekinthetők lesznek. A részletes nézeten van a fájl letöltése gomb, aminek megnyomására értelemszerűen letöltődik a `CAFF`. Látható, hogy ki töltötte fel a fájlt, milyen címet adott neki, mi a leírása, illetve a megjegyzések is itt tekinthetők meg.
 
