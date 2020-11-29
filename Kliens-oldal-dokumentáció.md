@@ -101,3 +101,8 @@ A belépett felhasználóknál pedig Kijelentkezés, Profil módosítása is meg
   7. `uploadShopItem(shopItem: IShopItemModel)` Fájl feltöltésekor hívódik. Ez továbbítja a szerver felé a feltöltött `CAFF`-ot és paramétereit.
   8. `addComment(comm: string, shopItem: IShopItemModel)` A `comm` megjegyzést hozzáteszi a második paraméterben adott elemhez.
 
+## Modellek 🌵 
+
+A következő modelleket használtuk fel a szoftverben:
+
+![Modellek](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/models.PNG)
