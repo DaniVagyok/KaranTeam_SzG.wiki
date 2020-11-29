@@ -85,4 +85,10 @@ A belépett felhasználóknál pedig Kijelentkezés, Profil módosítása is meg
   4. `logoutUser()` A felhasználó kijelentkezése
   5. `setLocalToken(token: string)`, `removeLocalToke()`, `getLocalToken()` Token kezeléssel kapcsolatos függvények
 
+* `auth-guard`: Az auth-guard szervíz használata nagyon fontos azért, hogy csak bejelentkezett felhasználók tudjanak bizonyos oldalat elérni. Azon oldalra látogató egyedek, akik nincsenek bejelentkezve, csak és kizárólag a regisztráció és bejelntkezés oldalakat érik el.
+
+* `profile`: Profilkezeléssel kapcsolatos metódusokat tartalmaz. Ezen a szervízen keresztül lekérni a felhasználó adatát és módosítani azt.
+  1. `getUserData()`, `getUserDataById(id: string)` Felhasználó lekérdezése
+  2. `modifyUserData(user: User)`, Felhasználó módosítása
+
 
