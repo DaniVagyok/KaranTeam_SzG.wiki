@@ -174,10 +174,40 @@ Alapos tesztelés céljából futni hagytuk a **10 óra 48 percig**. Az eredmén
 
 ### Eredmények
 
-Végeredményben kijött az, hogy az alkalmazásunk 98-szor crashelt el, amik 3 különböző bemenetre történt. Ezek a bemeneteket kigenerálta a `./findings/crashes` mappába.
+Végeredményben kijött az, hogy az alkalmazásunk 98-szor crashelt el, amik 3 különböző bemenetre történt. Ezek a bemeneteket kigenerálta a `./findings` mappába `crash_1.caff`, `crash_2.caff` és `crash_3.caff` néven.
 
+Ezután a crashelő bemenetekkel való tesztelés következett, hogy javítsunk a szoftverünk minőségén.
 
+- **crash_1.caff**
 
+Legelőször az első hibás bementet vettük górcső alá, ahol kiderült hogy azért crashel el az alkalmazás, mert hibásan olvassuk ki a .CAFF fájl készítőjének a hosszát.
+Ezt egyszerűen javítottuk, hogy ráellenőrzünk a beolvasás elött arra, hogy helyes értéket kapunk-e:
+``` c++
+if (caffCredits.creator_len < innerCaffBlock.length) {
+     myfile.read((char*)&caffCredits.creator[0], caffCredits.creator_len);
+}
+```
+- **crash_2.caff**
+
+Ehhez a bemenethez nem tudtuk reprodukálni a crasht, ezért arra a következtetésre jutottunk, hogy ez a hiba is javult az előző javítással.
+
+- **crash_3.caff**
+
+Ennél a bemenetnél a hibát az okozta hogy nem egyezett meg a .CAFF fájl hossza a beolvasott szélességből és hosszúságból származtatott értékkel.
+Így olyan memóriacímekről akart olvasni a szoftver, ami nem volt lefoglalva.
+
+Ennek megoldásaként beszúrtunk egy ellenőrzést a fájl generálás elejére, hogy csakis akkor kezdjen bele a műveletbe, hogyha a két említett érték megegyezik.
+
+``` c++
+void generateBMP(vector<unsigned int> rgbVector, int width, int height, string outputFileName) {
+    size_t pixelCount = width * height * 3;
+    if (rgbVector.size() == pixelCount) {
+        .
+        .
+        .
+    }
+}
+```
 
 ## Memory leakek keresése - Valgrind
 
