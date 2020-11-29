@@ -70,3 +70,8 @@ A belépett felhasználóknál pedig Kijelentkezés, Profil módosítása is meg
 
 * `uploader`: Ez a komponens felel a fájlok feltöltéséért. A főmenüben a `Feltöltés` gombra kattintva jelenik meg egy dialógusablak, amelyben két input mező vár kitöltésre. Az elsőben a nevet kell megadni, a másodikban pedig egy leírást. Található egy fájl felöltése gomb is, melyen kattintással előhozható a Fájlkezelőnk és betallózhatjuk a kívánt `CAFF`-ot. Majd a Mentés gombbal elküldhetjük a szervernek az eladára szánt mozgóképünket, amely meg fog jelenni attól fogva a többi `CAFFShop` felhasználónak.
 
+![Feltöltés](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/upload.PNG)
+
+* `profile`: A profile komponensben található meg a profilunk kezelésével kapcsolatos információ. Megtekinthető a felhasználónév, amelyet a többi `CAFFShop` felhasználó lát, az e-mail cím. Módosítható a felületen a felhasználónév, az e-mail cím, és a jelszó is. Ezeket az adatokat egy formon kéri a frontend, majd annak `onSubmit `metódusával továbbítja a szerver felé a beírt adatokat.
+
+![Profil](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/profile.PNG)
