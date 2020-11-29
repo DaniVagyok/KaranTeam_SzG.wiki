@@ -55,7 +55,7 @@ A belépett felhasználóknál pedig Kijelentkezés, Profil módosítása is meg
 
 ![Bejelentkezés](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/login.PNG)
 
-* `main-page`: A bejelentkezés után a felhasználó erre az oldalra kerül. Itt láthatók a feltöltött `CAFF`-ok, illetve egy Feltöltés gomb is. Az Angular lehetővé teszi, hogy `<div>` tagen belül használjuk az `*ngFor` direktívát. Ennek segítségével egy listán végigiterálunk és ez pontosan annyiszor jeleníti meg az elemet, amennyi a lista hossza. Ehhez a következő kódot használva:
+* `main-page`: A bejelentkezés után a felhasználó erre az oldalra kerül. Itt láthatók a feltöltött `CAFF`-ok, illetve egy Feltöltés gomb is. A feltöltött `CAFF`-ok között lehet keresni, amely annak név attribútumában kutat a beírt kifejezés után. Az Angular lehetővé teszi, hogy `<div>` tagen belül használjuk az `*ngFor` direktívát. Ennek segítségével egy listán végigiterálunk és ez pontosan annyiszor jeleníti meg az elemet, amennyi a lista hossza. Ehhez a következő kódot használva:
 
   `<karanteam-shop-item *ngFor="let item of searchedItems" [shopItem]="item" (click)="navigateToDetailsPage(item.id)">
     </karanteam-shop-item>`
@@ -67,4 +67,6 @@ A belépett felhasználóknál pedig Kijelentkezés, Profil módosítása is meg
 * `details-page`: A thumbnail-re való kattintás után jelenik meg egy részletesebb ismertető a fájlról, illetve a kommentek is megtekinthetők lesznek. A részletes nézeten van a fájl letöltése gomb, aminek megnyomására értelemszerűen letöltődik a `CAFF`. Látható, hogy ki töltötte fel a fájlt, milyen címet adott neki, mi a leírása, illetve a megjegyzések is itt tekinthetők meg.
 
 ![Részletek](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/details.PNG)
+
+* `uploader`: Ez a komponens felel a fájlok feltöltéséért. A főmenüben a `Feltöltés` gombra kattintva jelenik meg egy dialógusablak, amelyben két input mező vár kitöltésre. Az elsőben a nevet kell megadni, a másodikban pedig egy leírást. Található egy fájl felöltése gomb is, melyen kattintással előhozható a Fájlkezelőnk és betallózhatjuk a kívánt `CAFF`-ot. Majd a Mentés gombbal elküldhetjük a szervernek az eladára szánt mozgóképünket, amely meg fog jelenni attól fogva a többi `CAFFShop` felhasználónak.
 
