@@ -273,6 +273,32 @@ Az eszköz alapvetően két hibát tárt fel nekünk:
 Az első hiba az `fopen` használata miatt van. Ez a metódus a modern IDE-kben már **deprecated**, pont a kockázatos működése miatt.
 Megoldás lehet a biztonságos `fopen_s` metódus használata a fájl beolvasásához.
 
+A hiba javításának érdekében lecseréltük az `fopen` metódust a biztonságosabb `ofstream`-el való olvasásara és írásra. 
+
+``` c++
+ofstream file(fileName, ios::out | ios::binary);
+if (!file)
+{
+    printf("Could not write file\n");
+	throw;
+}
+/*Write headers*/
+file.write((char*) &bfType, sizeof(bfType));
+file.write((char*)&bfh, sizeof(bfh));
+file.write((char*)&bih, sizeof(bih));
+/*Write bitmap*/
+for (int i = (height * width * 3) - 1; i >= 0; i = i - 3) {
+    unsigned int r = rgbVector[i];
+	unsigned int g = rgbVector[i - 1];
+	unsigned int b = rgbVector[i - 2];
+	file.write((char*)&r, 1);
+	file.write((char*)&g, 1);
+	file.write((char*)&b, 1);
+}
+file.close();
+```
+
+
 A második hibára megoldás lehet az, hogy a kérdéses értékeknek foglalunk helyet a memóriában.
 
 Ezeken kívül nincs memóriaszivárgás, amit az eszköz jelez is nekünk (_All heap blocks were freed -- no leaks are possible_).
