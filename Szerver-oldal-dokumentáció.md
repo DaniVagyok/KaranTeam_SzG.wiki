@@ -49,6 +49,9 @@ Klasszikus értelemben vett linkeket a frontenden generálunk a képeknek, amely
 A C++ nyelven implementált előnézet generátort, felügyelt környezetből hívjuk meg és mivel nem tér vissza semmivel,
 csak a generálás eredményét eltárolja a diszken ezért nem képez támadási felületet a szerverre.
 
+### Kapcsolódás a szerverre
+A szervert csak HTTPS kapcsolaton keresztül lehet elérni, nem biztonságos HTTP kérést nem fogad.
+
 ### Környezeti változók
 Az alkalmazás éles környezetben számos lehetőséget biztosít az érzékeny adatok, mint például adatbázis jelszó,
 titkosítási kulcsok külső változóból való betáplálására.
