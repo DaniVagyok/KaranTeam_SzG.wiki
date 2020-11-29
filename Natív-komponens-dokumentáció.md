@@ -268,7 +268,8 @@ Eredményül az alábbi kimenetet kapjuk:
 
 Az eszköz alapvetően két hibát tárt fel nekünk:
 1. Olyan memóriacímet használunk, ami nincs definiálva (_Syscall param openat(filename) points to unaddressable byte(s)_)
-2. Inicializálatlan értéket akarunk használni (_Conditional jump or move depends on uninitialised value(s)_)
+2. Olyan memóriacímet használunk, amit nem menedzselünk megfelelően (_Address 0x0 is not stack'd, malloc'd or (recently) free'd_)
+3. Inicializálatlan memóriacímet akarunk használni (_Conditional jump or move depends on uninitialised value(s)_)
 
 Az első hiba az `fopen` használata miatt van. Ez a metódus a modern IDE-kben már **deprecated**, pont a kockázatos működése miatt.
 A hibára megoldás a biztonságos `ofstream`-el való olvasás és írás.
@@ -287,16 +288,17 @@ file.write((char*)&bih, sizeof(bih));
 /*Write bitmap*/
 for (int i = (height * width * 3) - 1; i >= 0; i = i - 3) {
     unsigned int r = rgbVector[i];
-	unsigned int g = rgbVector[i - 1];
-	unsigned int b = rgbVector[i - 2];
-	file.write((char*)&r, 1);
-	file.write((char*)&g, 1);
-	file.write((char*)&b, 1);
+    unsigned int g = rgbVector[i - 1];
+    unsigned int b = rgbVector[i - 2];
+    file.write((char*)&r, 1);
+    file.write((char*)&g, 1);
+    file.write((char*)&b, 1);
 }
 file.close();
 ```
+A második hibának az oka az, hogy létrehoztunk egy string változót, amivel nem kezdünk később semmit. 
+A változó törlése megoldja a problémát.
 
-
-A második hibára megoldás lehet az, hogy a kérdéses értékeknek foglalunk helyet a memóriában.
+A harmadik hibára megoldás lehet az, hogy a kérdéses értékeknek foglalunk helyet a memóriában.
 
 Ezeken kívül nincs memóriaszivárgás, amit az eszköz jelez is nekünk (_All heap blocks were freed -- no leaks are possible_).
