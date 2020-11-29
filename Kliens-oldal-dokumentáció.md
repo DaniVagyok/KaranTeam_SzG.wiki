@@ -75,3 +75,14 @@ A belépett felhasználóknál pedig Kijelentkezés, Profil módosítása is meg
 * `profile`: A profile komponensben található meg a profilunk kezelésével kapcsolatos információ. Megtekinthető a felhasználónév, amelyet a többi `CAFFShop` felhasználó lát, az e-mail cím. Módosítható a felületen a felhasználónév, az e-mail cím, és a jelszó is. Ezeket az adatokat egy formon kéri a frontend, majd annak `onSubmit `metódusával továbbítja a szerver felé a beírt adatokat.
 
 ![Profil](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/profile.PNG)
+
+## Service-k (Szervízek)
+
+* `auth`: Ez a szervíz felel a felhasználóval való interakciók kezelésével. Ide tartozik a bejelentkezés, a kijelentkezés, a regisztráció és a token kezelés is. 
+  1. `loginUser(user: User)` A paraméterben kapott felhasználó bejelentkezése
+  2. `loggedIn()` Annak ellenőrzése, hogy van-e felhasználó bejelntkezve az oldalra
+  3. `registerUser(user: User)` A paraméterben kapott regisztrációja
+  4. `logoutUser()` A felhasználó kijelentkezése
+  5. `setLocalToken(token: string)`, `removeLocalToke()`, `getLocalToken()` Token kezeléssel kapcsolatos függvények
+
+
