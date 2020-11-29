@@ -66,4 +66,7 @@ Az Angular lehetővé teszi, hogy `<div>` tagen belül használjuk az `*ngFor` d
 
 A `searchedItems` tömb a HTML fájlhoz tartozó TypeScript fájlban van. Egy iteráció során az `item` bekerül a `<karanteam-shop-item>` látókörébe, így azt használni tudja a saját komponensében. A `(click)="navigateToDetailsPage(item.id)` felel azért, hogy a kártyán való kattintásra megnyíljon egy részletesebb ablak a feltöltött `CAFF`-ról.
 
+* `details-page`: A thumbnail-re való kattintás után jelenik meg egy részletesebb ismertető a fájlról, illetve a kommentek is megtekinthetők lesznek. A részletes nézeten van a fájl letöltése gomb, aminek megnyomására értelemszerűen letöltődik a `CAFF`. Látható, hogy ki töltötte fel a fájlt, milyen címet adott neki, mi a leírása, illetve a megjegyzések is itt tekinthetők meg.
+
+![Részletek](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/details.PNG)
 
