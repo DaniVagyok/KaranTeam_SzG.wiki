@@ -280,7 +280,7 @@ ofstream file(fileName, ios::out | ios::binary);
 if (!file)
 {
     printf("Could not write file\n");
-	throw;
+    throw;
 }
 /*Write headers*/
 file.write((char*) &bfType, sizeof(bfType));
