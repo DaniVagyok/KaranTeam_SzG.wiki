@@ -91,4 +91,13 @@ A belépett felhasználóknál pedig Kijelentkezés, Profil módosítása is meg
   1. `getUserData()`, `getUserDataById(id: string)` Felhasználó lekérdezése
   2. `modifyUserData(user: User)`, Felhasználó módosítása
 
+* `main-page`: Ebben a szervízben van minden olyan funkció, amely a fájlok feltöltésével és azoknak kezelésével összekapcsolható.
+  1. `getShopItemsList()` Egy `GET `kérést küld a szerver felé, amely válaszában szerepel az összes `CAFF`.
+  2. `getShopItemById(shopItemId: number)` Szintén GET kéréssel csak egy `CAFF`-ot kér le a szervertől.
+  3. `downloadCiffCaffFile(shopItemId: number)` A letöltést megvalósító metódus.
+  4. `getThumbnail(shopItemId: number)` A `CAFF` fájl előnézetének lekérése
+  5. `updateShopItem(shopItem: IShopItemModel)` A boltban található `CAFF` módosítása, amely paraméterében a módosított elem utazik.
+  6. `deleteShopItem(shopItemId: number)` Admin privilégium, DELETE kérés a paraméterben megadott fájlra
+  7. `uploadShopItem(shopItem: IShopItemModel)` Fájl feltöltésekor hívódik. Ez továbbítja a szerver felé a feltöltött `CAFF`-ot és paramétereit.
+  8. `addComment(comm: string, shopItem: IShopItemModel)` A `comm` megjegyzést hozzáteszi a második paraméterben adott elemhez.
 
