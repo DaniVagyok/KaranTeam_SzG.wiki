@@ -107,4 +107,4 @@ A következő modelleket használtuk fel a szoftverben:
 
 ![Modellek](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/models.PNG)
 
-### A fentebb feltüntetett képek, illetve működés a dokumntáció kelte után változhatnak
+### ***A fentebb feltüntetett képek, illetve a szoftver működése a dokumentáció kelte után változhat***
