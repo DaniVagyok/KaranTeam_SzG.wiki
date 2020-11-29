@@ -106,3 +106,5 @@ A belépett felhasználóknál pedig Kijelentkezés, Profil módosítása is meg
 A következő modelleket használtuk fel a szoftverben:
 
 ![Modellek](https://github.com/DaniVagyok/KaranTeam_SzG/blob/master/res/documentation/models.PNG)
+
+### A fentebb feltüntetett képek, illetve működés a dokumntáció kelte után változhatnak
