@@ -271,9 +271,7 @@ Az eszköz alapvetően két hibát tárt fel nekünk:
 2. Inicializálatlan értéket akarunk használni (_Conditional jump or move depends on uninitialised value(s)_)
 
 Az első hiba az `fopen` használata miatt van. Ez a metódus a modern IDE-kben már **deprecated**, pont a kockázatos működése miatt.
-Megoldás lehet a biztonságos `fopen_s` metódus használata a fájl beolvasásához.
-
-A hiba javításának érdekében lecseréltük az `fopen` metódust a biztonságosabb `ofstream`-el való olvasásara és írásra. 
+A hibára megoldás a biztonságos `ofstream`-el való olvasás és írás.
 
 ``` c++
 ofstream file(fileName, ios::out | ios::binary);
